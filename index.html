@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Mehta — Software Engineer</title>
+<meta name="description" content="Raj Mehta — Software Engineer specializing in backend systems, distributed platforms, and agentic AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10151C;
+    --paper:#EDF0F4;
+    --paper-2:#E1E6ED;
+    --steel:#5B6B7F;
+    --steel-2:#8B98A8;
+    --amber:#C97A2B;
+    --amber-dim:#C97A2B33;
+    --green:#3FA66B;
+    --red:#C1443C;
+    --line:#D3D9E0;
+    --radius:3px;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'IBM Plex Sans', system-ui, sans-serif;
+    --display:'Space Grotesk', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+  }
+  a{color:var(--ink);}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+  /* ---- status bar nav ---- */
+  .statusbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,240,244,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .statusbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:52px;
+  }
+  .statusbar .brand{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 3px #3FA66B22;
+    flex:none;
+  }
+  .statusbar nav{display:flex; gap:22px; font-family:var(--mono); font-size:13px;}
+  .statusbar nav a{text-decoration:none; color:var(--steel);}
+  .statusbar nav a:hover, .statusbar nav a:focus-visible{color:var(--amber);}
+  .statusbar nav a:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--amber); outline-offset:2px;
+  }
+  @media (max-width:640px){ .statusbar nav{gap:14px;} .statusbar nav a{display:none;} .statusbar nav a.always{display:inline;} }
+
+  /* ---- hero / status panel ---- */
+  .hero{padding:64px 0 40px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--steel);
+    text-transform:uppercase; letter-spacing:0.12em; margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(34px,5.5vw,54px); line-height:1.05; margin:0 0 14px; letter-spacing:-0.01em;
+  }
+  .hero p.lede{
+    font-size:17px; color:#2A323C; max-width:60ch; margin:0 0 32px;
+  }
+  .hero p.lede b{color:var(--ink); font-weight:600;}
+
+  .panel{
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:#fff; overflow:hidden;
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 16px; border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:12px; color:var(--steel);
+    background:#F7F9FB;
+  }
+  .panel-head .status-ok{color:var(--green); font-weight:600;}
+  .metrics{
+    display:grid; grid-template-columns:repeat(4,1fr);
+  }
+  @media (max-width:720px){ .metrics{grid-template-columns:repeat(2,1fr);} }
+  .metric{
+    padding:20px 18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .metric:nth-child(4n){border-right:none;}
+  @media (max-width:720px){ .metric:nth-child(2n){border-right:none;} .metric:nth-child(4n){border-right:1px solid var(--line);} }
+  .metric .label{font-family:var(--mono); font-size:11px; color:var(--steel-2); text-transform:uppercase; letter-spacing:0.08em;}
+  .metric .value{font-family:var(--display); font-size:26px; font-weight:600; margin-top:6px;}
+  .metric .value small{font-family:var(--mono); font-size:13px; color:var(--steel); font-weight:400;}
+
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:28px;}
+  .sec-head .tag{font-family:var(--mono); font-size:12px; color:var(--amber); background:var(--amber-dim); padding:3px 8px; border-radius:var(--radius);}
+  .sec-head h2{font-family:var(--display); font-size:24px; margin:0; font-weight:600;}
+
+  /* ---- pipeline trace (signature element) ---- */
+  .trace-card{border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:24px;}
+  .trace-card p.intro{margin:0 0 20px; color:#2A323C; font-size:15px; max-width:65ch;}
+  .trace{
+    display:flex; align-items:stretch; gap:0; flex-wrap:wrap;
+  }
+  .trace-node{
+    flex:1 1 0; min-width:130px;
+    border:1px solid var(--line); background:#F7F9FB;
+    padding:16px 14px; position:relative; cursor:pointer;
+    transition:background 0.25s, border-color 0.25s, transform 0.25s;
+  }
+  .trace-node + .trace-node{border-left:none;}
+  .trace-node:first-child{border-radius:var(--radius) 0 0 var(--radius);}
+  .trace-node:last-child{border-radius:0 var(--radius) var(--radius) 0;}
+  @media (max-width:640px){
+    .trace-node{border-left:1px solid var(--line) !important; border-radius:var(--radius) !important; margin-bottom:8px;}
+  }
+  .trace-node .tn-index{font-family:var(--mono); font-size:11px; color:var(--steel-2);}
+  .trace-node .tn-name{font-family:var(--display); font-weight:600; font-size:15px; margin-top:4px;}
+  .trace-node.active{background:var(--ink); border-color:var(--ink); transform:translateY(-2px);}
+  .trace-node.active .tn-index{color:#C97A2B;}
+  .trace-node.active .tn-name{color:#fff;}
+  .trace-caption{
+    margin-top:18px; min-height:52px;
+    font-family:var(--mono); font-size:13.5px; color:var(--ink);
+    background:#F7F9FB; border:1px dashed var(--line); border-radius:var(--radius);
+    padding:14px 16px;
+  }
+  .trace-caption .k{color:var(--amber);}
+  .trace-controls{margin-top:16px; display:flex; gap:10px;}
+  .btn{
+    font-family:var(--mono); font-size:12.5px; border:1px solid var(--line); background:#fff;
+    padding:8px 14px; border-radius:var(--radius); cursor:pointer; color:var(--ink);
+  }
+  .btn:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* ---- changelog (experience) ---- */
+  .changelog{list-style:none; margin:0; padding:0; border-left:2px solid var(--line); }
+  .change{padding:0 0 30px 24px; position:relative;}
+  .change:last-child{padding-bottom:0;}
+  .change::before{
+    content:""; position:absolute; left:-6.5px; top:5px;
+    width:11px; height:11px; border-radius:50%; background:var(--paper); border:2px solid var(--amber);
+  }
+  .change .ver{font-family:var(--mono); font-size:12.5px; color:var(--amber); font-weight:600;}
+  .change .role{font-family:var(--display); font-weight:600; font-size:18px; margin:4px 0 2px;}
+  .change .org{color:var(--steel); font-size:13.5px; margin-bottom:10px;}
+  .change ul{margin:0; padding-left:18px;}
+  .change li{margin-bottom:7px; font-size:14.5px; color:#232B34;}
+  .change li b{color:var(--ink);}
+
+  /* ---- deployed services (projects) ---- */
+  .services{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:720px){ .services{grid-template-columns:1fr;} }
+  .service{
+    border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:20px; display:flex; flex-direction:column;
+  }
+  .service .s-head{display:flex; align-items:center; justify-content:space-between;}
+  .service h3{font-family:var(--display); font-size:17px; margin:0; font-weight:600;}
+  .live{
+    font-family:var(--mono); font-size:11px; color:var(--green); display:flex; align-items:center; gap:5px;
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .service p{font-size:14px; color:#2A323C; margin:10px 0 14px;}
+  .stack{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;}
+  .chip{
+    font-family:var(--mono); font-size:11.5px; color:var(--steel); background:#F1F4F7;
+    border:1px solid var(--line); padding:3px 8px; border-radius:var(--radius);
+  }
+  .service a.visit{
+    margin-top:auto; font-family:var(--mono); font-size:12.5px; text-decoration:none; color:var(--ink);
+    border-top:1px solid var(--line); padding-top:12px; display:flex; align-items:center; gap:6px;
+  }
+  .service a.visit:hover{color:var(--amber);}
+
+  /* ---- capability matrix (skills) ---- */
+  .matrix{display:grid; grid-template-columns:repeat(2,1fr); gap:20px 32px;}
+  @media (max-width:640px){ .matrix{grid-template-columns:1fr;} }
+  .matrix-group .g-title{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--steel-2); margin-bottom:10px;
+  }
+  .matrix-group .g-tags{display:flex; flex-wrap:wrap; gap:6px;}
+
+  /* ---- honest gaps callout ---- */
+  .callout{
+    border:1px solid var(--line); border-left:3px solid var(--red);
+    background:#fff; padding:14px 16px; border-radius:var(--radius);
+    font-size:13.5px; color:#2A323C; margin-top:24px;
+  }
+  .callout .c-label{font-family:var(--mono); font-size:11px; color:var(--red); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;}
+
+  /* ---- footer ---- */
+  footer{padding:48px 0 64px;}
+  .contact-panel{
+    border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:32px;
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;
+  }
+  .contact-panel h2{font-family:var(--display); font-size:22px; margin:0 0 8px;}
+  .contact-panel p{margin:0; color:var(--steel); font-size:14px; max-width:40ch;}
+  .contact-links{display:flex; gap:12px; flex-wrap:wrap;}
+  .contact-links a{
+    font-family:var(--mono); font-size:13px; text-decoration:none; border:1px solid var(--line);
+    padding:9px 16px; border-radius:var(--radius); color:var(--ink);
+  }
+  .contact-links a:hover{border-color:var(--amber); color:var(--amber);}
+  .foot-note{font-family:var(--mono); font-size:11.5px; color:var(--steel-2); margin-top:24px;}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> raj-mehta / engineering-status</div>
+    <nav>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact" class="always">contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">// service: raj-mehta &nbsp;region: boston-ma &nbsp;status: available</p>
+    <h1>Raj Mehta<br>Software Engineer, Backend &amp; Agentic AI Systems</h1>
+    <p class="lede">I build backend platforms that hold up under real load, and agentic AI systems designed to know when they're not confident enough to be trusted. <b>4 years</b> shipping production systems — from a $300M enterprise data platform to AI pipelines built solo, end to end.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span>uptime.metrics — last updated 2026</span>
+        <span class="status-ok">● all systems operational</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="label">Experience</div><div class="value">4<small> yrs</small></div></div>
+        <div class="metric"><div class="label">P95 latency cut</div><div class="value">45<small>%</small></div></div>
+        <div class="metric"><div class="label">Load tested</div><div class="value">200<small>+ users</small></div></div>
+        <div class="metric"><div class="label">Portfolio scale</div><div class="value">$300<small>M</small></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">signature build</span><h2>Trace a request through my agent pipeline</h2></div>
+    <div class="trace-card">
+      <p class="intro">This is the actual architecture behind my <b>Agentic AI Document Review Platform</b> — four agents, each with a distinct job, and a Critic that's allowed to say "I'm not sure" instead of guessing. Click a stage to see what it does.</p>
+      <div class="trace" id="traceRow">
+        <div class="trace-node active" data-i="0" tabindex="0" role="button" aria-pressed="true">
+          <div class="tn-index">01 · input</div>
+          <div class="tn-name">Planner</div>
+        </div>
+        <div class="trace-node" data-i="1" tabindex="0" role="button" aria-pressed="false">
+          <div class="tn-index">02</div>
+          <div class="tn-name">Retriever</div>
+        </div>
+        <div class="trace-node" data-i="2" tabindex="0" role="button" aria-pressed="false">
+          <div class="tn-index">03</div>
+          <div class="tn-name">Analyst</div>
+        </div>
+        <div class="trace-node" data-i="3" tabindex="0" role="button" aria-pressed="false">
+          <div class="tn-index">04 · output</div>
+          <div class="tn-name">Critic</div>
+        </div>
+      </div>
+      <div class="trace-caption" id="traceCaption" aria-live="polite"></div>
+      <div class="trace-controls">
+        <button class="btn" id="runTrace">▶ run full trace</button>
+        <a class="btn" href="https://agentic-document-review.onrender.com/" target="_blank" rel="noopener">↗ open live demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">changelog</span><h2>Experience</h2></div>
+    <ul class="changelog">
+      <li class="change">
+        <div class="ver">v2022.04 — present</div>
+        <div class="role">Software Engineer, Business Information Systems</div>
+        <div class="org">Vicor Corporation · 8-person team · ~$400M revenue company</div>
+        <ul>
+          <li>Owned architecture design and full-stack delivery end to end on a centralized <b>Java 17 / Spring Boot</b> data platform, ensuring consistency for a <b>$300M product portfolio</b> across 150+ product attributes.</li>
+          <li>Cut <b>P95/P99 API latency 45%</b> under 200+ concurrent users by designing differentiated Redis caching layers (24h / 10min / 1h TTLs by data volatility) with event-triggered invalidation.</li>
+          <li>Built event-driven pipelines with <b>Apache Kafka</b> and AWS Lambda, accelerating data synchronization 60% across systems in near real time.</li>
+          <li>Led an Oracle-to-SAP S/4HANA migration across core manufacturing domains, cutting migration failures 35%.</li>
+          <li>Standardized microservices infra (Docker, Terraform, GitLab CI/CD, Prometheus/Grafana/ELK), cutting deployment errors 30% and incident detection time 50%.</li>
+          <li>Built a React-based sales order application for the CRM team — create, view, edit, and process sales orders against backend REST APIs.</li>
+        </ul>
+      </li>
+      <li class="change">
+        <div class="ver">v2018.10 — 2019.03</div>
+        <div class="role">Pre-Graduation Contract, Enterprise Java Developer</div>
+        <div class="org">Softvan Technology</div>
+        <ul>
+          <li>Shipped production REST APIs (Java, Spring Boot, PostgreSQL); cut API latency 15% by rewriting slow queries after profiling under load.</li>
+          <li>Designed JPA/Hibernate data layers across PostgreSQL and MongoDB, improving throughput 25% through targeted indexing.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">deployed</span><h2>Projects</h2></div>
+    <div class="services">
+      <div class="service">
+        <div class="s-head"><h3>Agentic Document Review Platform</h3><span class="live">● live</span></div>
+        <p>A multi-agent pipeline (Planner, Retriever, Analyst, Critic) that processes complex PDFs — semantic retrieval, confidence scoring, stateful audit trails, and human-in-the-loop escalation for anything it's not confident about.</p>
+        <div class="stack"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">RAG</span><span class="chip">Docker</span><span class="chip">CI/CD</span></div>
+        <a class="visit" href="https://agentic-document-review.onrender.com/" target="_blank" rel="noopener">↗ agentic-document-review.onrender.com</a>
+      </div>
+      <div class="service">
+        <div class="s-head"><h3>AI Systems Lab</h3><span class="live">● live</span></div>
+        <p>A RAG platform with semantic search and grounded question answering — semantic chunking, top-k ranking, response caching, and rate limiting to keep query latency low.</p>
+        <div class="stack"><span class="chip">FAISS</span><span class="chip">FastAPI</span><span class="chip">OpenAI API</span><span class="chip">Vector search</span></div>
+        <a class="visit" href="https://ai-systems-lab.onrender.com/docs" target="_blank" rel="noopener">↗ ai-systems-lab.onrender.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">capability matrix</span><h2>Skills</h2></div>
+    <div class="matrix">
+      <div class="matrix-group">
+        <div class="g-title">Languages &amp; Fundamentals</div>
+        <div class="g-tags"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Data Structures</span><span class="chip">Algorithms</span><span class="chip">System Design</span></div>
+      </div>
+      <div class="matrix-group">
+        <div class="g-title">Backend &amp; APIs</div>
+        <div class="g-tags"><span class="chip">Spring Boot</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">Microservices</span></div>
+      </div>
+      <div class="matrix-group">
+        <div class="g-title">Distributed Systems</div>
+        <div class="g-tags"><span class="chip">Kafka</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Event-driven architecture</span></div>
+      </div>
+      <div class="matrix-group">
+        <div class="g-title">Databases</div>
+        <div class="g-tags"><span class="chip">PostgreSQL</span><span class="chip">Oracle</span><span class="chip">MongoDB</span><span class="chip">Redis</span></div>
+      </div>
+      <div class="matrix-group">
+        <div class="g-title">Cloud &amp; DevOps</div>
+        <div class="g-tags"><span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">GitLab CI/CD</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">ELK</span></div>
+      </div>
+      <div class="matrix-group">
+        <div class="g-title">Agentic AI &amp; LLM Systems</div>
+        <div class="g-tags"><span class="chip">RAG</span><span class="chip">Multi-agent orchestration</span><span class="chip">LangChain</span><span class="chip">OpenAI API</span><span class="chip">Anthropic Claude API</span></div>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="c-label">honest status</div>
+      Frontend work is real but limited to one shipped React app (CRM sales-order tool) — I'm not claiming deep frontend depth, and I say so upfront rather than let an interview find out first.
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <h2>Let's talk</h2>
+        <p>Open to backend, infrastructure, and agentic AI engineering roles. Boston-based, open to remote.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:rajmehta9718@gmail.com">✉ email</a>
+        <a href="https://www.linkedin.com/in/rajmehta97/" target="_blank" rel="noopener">↗ linkedin</a>
+        <a href="https://github.com/rajmehta9718/" target="_blank" rel="noopener">↗ github</a>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Raj Mehta. Built as a status page, because that's honestly how I think about systems.</p>
+  </div>
+</footer>
+
+<script>
+  const captions = [
+    { name:"Planner", text:"[01] Planner → breaks the incoming request into a task plan: what needs to be retrieved, and in what order, before any answer is attempted." },
+    { name:"Retriever", text:"[02] Retriever → runs semantic + keyword search over the document store (vector search, TF-IDF/cosine similarity) to pull the most relevant passages." },
+    { name:"Analyst", text:"[03] Analyst → synthesizes the retrieved passages into a structured answer, extracting the specific fields the task plan asked for." },
+    { name:"Critic", text:"[04] Critic → scores confidence on the Analyst's output. Low-confidence results get flagged for human review instead of being presented as fact." }
+  ];
+  const nodes = document.querySelectorAll('.trace-node');
+  const captionEl = document.getElementById('traceCaption');
+
+  function setActive(i){
+    nodes.forEach(n => {
+      const on = Number(n.dataset.i) === i;
+      n.classList.toggle('active', on);
+      n.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    captionEl.innerHTML = captions[i].text.replace(captions[i].name, '<span class="k">'+captions[i].name+'</span>');
+  }
+
+  nodes.forEach(n => {
+    n.addEventListener('click', () => setActive(Number(n.dataset.i)));
+    n.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setActive(Number(n.dataset.i)); }
+    });
+  });
+
+  setActive(0);
+
+  let running = false;
+  document.getElementById('runTrace').addEventListener('click', () => {
+    if(running) return;
+    running = true;
+    let i = 0;
+    setActive(0);
+    const iv = setInterval(() => {
+      i++;
+      if(i > 3){ clearInterval(iv); running = false; return; }
+      setActive(i);
+    }, 1100);
+  });
+</script>
+
+</body>
+</html>
